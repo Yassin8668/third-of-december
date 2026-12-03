@@ -125,7 +125,7 @@
       <div id="nextLine" class="side-line"></div>
     </div>
     <div id="playerCard">
-      <div id="ytplayer"></div>
+      <audio id="song" src="heather.mp3" preload="auto" controls style="width:300px;max-width:82vw"></audio>
       <div id="loadNote"></div>
     </div>
   </section>
@@ -285,43 +285,43 @@
 
   // ---------- synced lines (time in seconds, english, persian) ----------
   const LINES = [
-    [25.68, "I still remember the third of December, me in your sweater", "هنوزم سوم دسامبر یادمه، ژاکتتو پوشیده بودم"],
-    [33.49, "You said it looked better on me than it did you", "گفتی ژاکتت به من بیشتر از خودت میاد"],
-    [38.48, "Only if you knew how much I liked you", "فقط اگه میدونستی چقدر ازت خوشم می اومد"],
-    [44.00, "But I watch your eyes as she", "ولی به چشمات نگاه می کنم زمانی که اون"],
-    [47.43, "Walks by", "رد میشه"],
-    [49.71, "What a sight for sore eyes", "چه منظره (پر زرقو برقی) ای برای چشمو زدن"],
-    [53.81, "Brighter than the blue sky", "روشن تر از آسمونِ آبی"],
-    [59.18, "She's got you mesmerized while I die", "وقتی من مردم تو رو هیپنوتیزم می کنه"],
-    [66.01, "Why would you ever kiss me?", "اصلاً تو چرا بخوای منو ببوسی؟"],
-    [72.05, "I'm not even half as pretty", "من حتی به اندازه نصف اون هم زیبا نیستم"],
-    [76.95, "You gave her your sweater, it's just polyester", "تو پلیور خودتو بهش دادی، فقط یه پلی استره"],
-    [82.75, "But you like her better", "ولی تو از اون بیشتر خوشت میاد"],
-    [85.65, "Wish I were Heather", "کاش هدر بودم"],
-    [88.48, "Watch as she stands with her, holding your hand", "نگاهش می کنم که کنارش ایستاده، دستاتو گرفته"],
-    [92.92, "Put your arm 'round her shoulder, now I'm getting colder", "دستاتو میندازه دور شونه ش، حالا بیشتر سردم میشه"],
-    [98.32, "But how could I hate her? She's such an angel", "اما چطور می‌تونستم از اون متنفر باشم؟ عجب فرشته ایه"],
-    [103.53, "But then again, kinda wish she were dead as she", "ولی بعد دوباره، یه جورایی ارزو میکنم که اون مرده بود با اون حالتی که"],
-    [109.98, "Walks by", "رد میشه"],
-    [112.73, "What a sight for sore eyes", "چه منظره (پر زرقو برقی) ای برای چشمو زدن"],
-    [116.10, "Brighter than the blue sky", "روشن تر از آسمونِ آبی"],
-    [121.52, "She's got you mesmerized while I die", "وقتی من مردم تو رو هیپنوتیزم می کنه"],
-    [129.53, "Why would you ever kiss me?", "اصلاً تو چرا بخوای منو ببوسی؟"],
-    [134.78, "I'm not even half as pretty", "من حتی به اندازه نصف اون هم زیبا نیستم"],
-    [139.97, "You gave her your sweater, it's just polyester", "تو پلیور خودتو بهش دادی، فقط یه پلی استره"],
-    [145.05, "But you like her better", "ولی تو از اون بیشتر خوشت میاد"],
-    [148.09, "I wish I were Heather", "ای کاش یه دختر زیبا بودم"],
-    [150.64, "(Oh, oh)", "اوه، اوه"],
-    [158.57, "I wish I were Heather", "ای کاش یه دختر زیبا بودم"],
-    [160.86, "(Oh, oh)", "اوه، اوه"],
-    [168.45, "Wish I were Heather", "کاش هدر بودم"],
-    [171.43, "Why would you ever kiss me?", "اصلاً تو چرا بخوای منو ببوسی؟"],
-    [176.25, "I'm not even half as pretty", "من حتی به اندازه نصف اون هم زیبا نیستم"],
-    [181.34, "You gave her your sweater, it's just polyester", "تو پلیور خودتو بهش دادی، فقط یه پلی استره"],
-    [186.90, "But you like her better", "ولی تو از اون بیشتر خوشت میاد"],
-    [189.96, "Wish I were…", "ای کاش بودم"]
+    [24.54, "I still remember the third of December, me in your sweater", "هنوزم سوم دسامبر یادمه، ژاکتتو پوشیده بودم"],
+    [32.01, "You said it looked better on me than it did you", "گفتی ژاکتت به من بیشتر از خودت میاد"],
+    [37.48, "Only if you knew how much I liked you", "فقط اگه میدونستی چقدر ازت خوشم می اومد"],
+    [42.61, "But I watch your eyes as she", "ولی به چشمات نگاه می کنم زمانی که اون"],
+    [45.42, "Walks by", "رد میشه"],
+    [47.94, "What a sight for sore eyes", "چه منظره (پر زرقو برقی) ای برای چشمو زدن"],
+    [52.84, "Brighter than the blue sky", "روشن تر از آسمونِ آبی"],
+    [58.31, "She's got you mesmerized while I die", "وقتی من مردم تو رو هیپنوتیزم می کنه"],
+    [66.05, "Why would you ever kiss me?", "اصلاً تو چرا بخوای منو ببوسی؟"],
+    [71.09, "I'm not even half as pretty", "من حتی به اندازه نصف اون هم زیبا نیستم"],
+    [76.24, "You gave her your sweater, it's just polyester", "تو پلیور خودتو بهش دادی، فقط یه پلی استره"],
+    [81.36, "But you like her better", "ولی تو از اون بیشتر خوشت میاد"],
+    [84.55, "Wish I were Heather", "کاش هدر بودم"],
+    [87.29, "Watch as she stands with her, holding your hand", "نگاهش می کنم که کنارش ایستاده، دستاتو گرفته"],
+    [91.62, "Put your arm 'round her shoulder, now I'm getting colder", "دستاتو میندازه دور شونه ش، حالا بیشتر سردم میشه"],
+    [97.26, "But how could I hate her? She's such an angel", "اما چطور می‌تونستم از اون متنفر باشم؟ عجب فرشته ایه"],
+    [102.87, "But then again, kinda wish she were dead as she", "ولی بعد دوباره، یه جورایی ارزو میکنم که اون مرده بود با اون حالتی که"],
+    [108.25, "Walks by", "رد میشه"],
+    [110.66, "What a sight for sore eyes", "چه منظره (پر زرقو برقی) ای برای چشمو زدن"],
+    [115.60, "Brighter than the blue sky", "روشن تر از آسمونِ آبی"],
+    [121.07, "She's got you mesmerized while I die", "وقتی من مردم تو رو هیپنوتیزم می کنه"],
+    [128.73, "Why would you ever kiss me?", "اصلاً تو چرا بخوای منو ببوسی؟"],
+    [133.50, "I'm not even half as pretty", "من حتی به اندازه نصف اون هم زیبا نیستم"],
+    [138.77, "You gave her your sweater, it's just polyester", "تو پلیور خودتو بهش دادی، فقط یه پلی استره"],
+    [144.25, "But you like her better", "ولی تو از اون بیشتر خوشت میاد"],
+    [147.02, "I wish I were Heather", "ای کاش یه دختر زیبا بودم"],
+    [152.50, "(Oh, oh)", "اوه، اوه"],
+    [157.35, "I wish I were Heather", "ای کاش یه دختر زیبا بودم"],
+    [158.91, "(Oh, oh)", "اوه، اوه"],
+    [167.87, "Wish I were Heather", "کاش هدر بودم"],
+    [170.61, "Why would you ever kiss me?", "اصلاً تو چرا بخوای منو ببوسی؟"],
+    [175.46, "I'm not even half as pretty", "من حتی به اندازه نصف اون هم زیبا نیستم"],
+    [180.68, "You gave her your sweater, it's just polyester", "تو پلیور خودتو بهش دادی، فقط یه پلی استره"],
+    [186.09, "But you like her better", "ولی تو از اون بیشتر خوشت میاد"],
+    [188.77, "Wish I were…", "ای کاش بودم"]
   ];
-  const REVEAL_AT = 190.6; // just after the final "Wish I were…"
+  const REVEAL_AT = 190.2; // just after the final "Wish I were…"
 
   const gate = document.getElementById('gate');
   const exp  = document.getElementById('experience');
@@ -336,33 +336,11 @@
   const bar    = document.getElementById('bar');
   const loadNote = document.getElementById('loadNote');
 
-  let player = null, started = false, curIdx = -2, revealed = false, playing = false;
+  const song = document.getElementById('song');
+  let started = false, curIdx = -2, revealed = false;
 
-  // load the YouTube IFrame API up front so Start can play instantly
-  const tag = document.createElement('script');
-  tag.src = 'https://www.youtube.com/iframe_api';
-  document.head.appendChild(tag);
-
-  function onYouTubeIframeAPIReady(){
-    player = new YT.Player('ytplayer', {
-      width: 300, height: 169,
-      videoId: '24u3NoPvgMw',
-      playerVars: { playsinline: 1, rel: 0, modestbranding: 1, controls: 1 },
-      events: {
-        onStateChange: e => {
-          if (e.data === YT.PlayerState.PLAYING) { playing = true; loadNote.textContent = ''; }
-          if (e.data === YT.PlayerState.ENDED) reveal();
-        },
-        onError: () => { loadNote.textContent = 'آهنگ لود نشد — اتصال یا فیلترشکنت رو چک کن'; }
-      }
-    });
-  }
-  window.onYouTubeIframeAPIReady = onYouTubeIframeAPIReady;
-
-  // if YouTube is unreachable (blocked), say so instead of silence
-  setTimeout(() => {
-    if (started && !playing) loadNote.textContent = 'اگه آهنگ پخش نشد، یوتیوب روی این اتصال باز نمی‌شه — فیلترشکن رو روشن کن';
-  }, 12000);
+  song.addEventListener('ended', reveal);
+  song.addEventListener('error', () => { loadNote.textContent = 'آهنگ لود نشد — صفحه رو دوباره لود کن'; });
 
   document.getElementById('startBtn').addEventListener('click', () => {
     if (started) return;
@@ -372,12 +350,8 @@
     exp.classList.remove('hidden');
     document.getElementById('progress').classList.remove('hidden');
     requestAnimationFrame(() => exp.classList.add('on'));
-    if (player && player.playVideo) player.playVideo();
-    else { // API still loading: wait for it, then play
-      const wait = setInterval(() => {
-        if (player && player.playVideo) { player.playVideo(); clearInterval(wait); }
-      }, 300);
-    }
+    const p = song.play();
+    if (p) p.catch(() => { loadNote.textContent = 'پخش شروع نشد — یه بار دیگه روی پخش بزن'; });
     syncLoop();
   });
 
@@ -401,10 +375,9 @@
 
   function syncLoop(){
     setInterval(() => {
-      if (!player || !player.getCurrentTime || revealed) return;
-      let t;
-      try { t = player.getCurrentTime(); } catch(e) { return; }
-      const dur = player.getDuration ? player.getDuration() : 0;
+      if (revealed) return;
+      const t = song.currentTime;
+      const dur = song.duration || 0;
       if (dur > 0) bar.style.width = (t / dur * 100).toFixed(1) + '%';
       let idx = -1;
       for (let i = 0; i < LINES.length; i++) if (t >= LINES[i][0]) idx = i;
